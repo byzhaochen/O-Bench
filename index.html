@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O-Bench — Beyond the Visible (AAAI 2027)</title>
+  <meta name="description" content="Beyond the Visible: Benchmarking and Improving Occlusion Perception in Multimodal Large Language Models (AAAI 2027). 1,365 images, 4,588 verified QA pairs across 5 occlusion perception tasks." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div>
+
+  <!-- Right-Side Apple-Style Section Indicator Rail -->
+  <aside class="slide-rail" aria-label="Section navigation">
+    <button type="button" class="rail-dot active" data-target="top" data-label="Intro" aria-label="Intro"></button>
+    <button type="button" class="rail-dot" data-target="showcase" data-label="Showcase" aria-label="Showcase"></button>
+    <button type="button" class="rail-dot" data-target="overview" data-label="Overview" aria-label="Overview"></button>
+    <button type="button" class="rail-dot" data-target="leaderboard" data-label="Leaderboard" aria-label="Leaderboard"></button>
+    <button type="button" class="rail-dot" data-target="citation" data-label="Cite" aria-label="Cite"></button>
+  </aside>
+
+  <!-- Sticky Translucent Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <circle cx="11" cy="13" r="8" fill="#2B211B" />
+            <circle cx="15.5" cy="13" r="7.5" fill="#C9553D" fill-opacity="0.82" />
+            <path d="M11 5A8 8 0 0 1 11 21" stroke="#FAF8F3" stroke-width="1.2" stroke-dasharray="2.2 2" />
+          </svg>
+        </span>
+        <span>O-Bench</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#showcase">Showcase</a>
+        <a href="#overview">Overview</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#citation">Cite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         Slide 1: Editorial Hero + Refined Optical Glass Occluder Sculpture
+         ==================================================================== -->
+    <section class="snap-slide hero-viewport" id="top" aria-label="Introduction">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <strong>AAAI 2027</strong>
+          </div>
+
+          <h1 class="display-title">
+            Beyond the<br /><em>Visible</em>
+          </h1>
+
+          <p class="hero-subtitle">
+            Benchmarking and Improving Occlusion Perception in Multimodal Large Language Models
+          </p>
+
+          <div class="authors-list">
+            <span>Zhaochen Liu<sup>1</sup></span>
+            <span>Kaiwen Gao<sup>2*</sup></span>
+            <span>Shuyi Liang<sup>2*</sup></span>
+            <span>Bin Xiao<sup>2*</sup></span>
+            <span>Limeng Qiao<sup>3</sup></span>
+            <span>Lin Ma<sup>3</sup></span>
+            <span>Tingting Jiang<sup>1,4,5†</sup></span>
+          </div>
+
+          <div class="affiliations">
+            <div><sup>1</sup>National Engineering Research Center of Visual Technology, State Key Laboratory for Multimedia Information Processing, School of Computer Science, Peking University</div>
+            <div><sup>2</sup>School of Electronics Engineering and Computer Science, Peking University</div>
+            <div><sup>3</sup>Meituan Inc.</div>
+            <div><sup>4</sup>National Biomedical Imaging Center, Peking University</div>
+            <div><sup>5</sup>Beijing Key Laboratory of Innovative &amp; Transformable Warning and Intervention Technologies for Drug-Resistant Pathogens</div>
+            <div class="affil-notes"><sup>*</sup>Equal contribution as second authors. &nbsp; <sup>†</sup>Corresponding author.</div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#leaderboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              <span>Leaderboard</span>
+            </a>
+            <a class="btn btn-secondary" href="https://huggingface.co/datasets/dreamerliu/O-Bench" target="_blank" rel="noopener noreferrer" title="O-Bench Dataset on Hugging Face">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              <span>Data</span>
+            </a>
+            <a class="btn btn-secondary" href="https://arxiv.org/abs/2508.04059" target="_blank" rel="noopener noreferrer" title="Read paper on arXiv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+              <span>Paper</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Refined Interactive Optical Sculpture + Editorial Epigraph -->
+        <div class="hero-visual-col">
+          <div class="hero-canvas-stage" id="heroCanvasStage" aria-label="Interactive amodal occlusion visualization">
+            <canvas id="amodalHeroCanvas"></canvas>
+            <div class="canvas-hint-pill">
+              <span class="canvas-hint-dot" aria-hidden="true"></span>
+              <span>Move cursor to see behind occluder</span>
+            </div>
+          </div>
+
+          <blockquote class="hero-epigraph">
+            <p>“Occlusion is the best example of how hard vision can get.”</p>
+            <cite>— Foundations of Computer Vision</cite>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="container hero-footer-bar">
+        <a class="scroll-cue" href="#showcase">
+          <span>Scroll to reveal</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Slide 2: Interactive Showcase
+         ==================================================================== -->
+    <section class="snap-slide" id="showcase">
+      <div class="slide-container">
+        <div class="section-header-compact reveal">
+          <div>
+            <h2 class="section-title">See through the occlusion</h2>
+          </div>
+          <div class="task-tabs" id="fig2Tabs" role="tablist" aria-label="Five O-Bench tasks"></div>
+        </div>
+
+        <div class="showcase-shell reveal">
+          <div class="showcase-grid">
+            <div class="compare-column">
+              <div class="compare-frame" id="compareFrame" tabindex="0" role="slider" aria-label="Occlusion reveal slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                <img class="compare-img" id="compareOccImg" src="assets/img/fig2/bri_occ.jpg" alt="O-Bench occluded input" draggable="false" />
+                <div class="compare-overlay" id="compareOverlay">
+                  <img class="compare-img" id="compareOrigImg" src="assets/img/fig2/bri_orig.jpg" alt="Unoccluded ground truth" draggable="false" />
+                </div>
+                <span class="compare-badge left">O-Bench Input</span>
+                <span class="compare-badge right">Ground Truth</span>
+                <div class="compare-divider" id="compareDivider"></div>
+                <div class="compare-handle" id="compareHandle" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="8 7 3 12 8 17"></polyline>
+                    <polyline points="16 7 21 12 16 17"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="compare-controls">
+                <div class="stage-hint">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>Drag slider to inspect hidden ground truth</span>
+                </div>
+                <div class="snap-group" aria-label="Quick view presets">
+                  <button type="button" class="snap-btn" data-snap="occ">Input</button>
+                  <button type="button" class="snap-btn" data-snap="split">Split</button>
+                  <button type="button" class="snap-btn" data-snap="orig">Original</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-panel">
+              <div>
+                <div class="meta-tags">
+                  <span class="tag slate" id="showcaseTierTag">Basic Tier</span>
+                  <span class="tag" id="showcaseTaskTag">Binary Relationship Identification</span>
+                  <span class="tag terracotta" id="showcaseOccTag">Occlusion 21.3%</span>
+                </div>
+
+                <h3 class="stage-question" id="showcaseQuestion"></h3>
+                <div class="showcase-options" id="showcaseOptions"></div>
+                <div class="answer-feedback" id="answerFeedback" role="status" aria-live="polite"></div>
+              </div>
+
+              <div class="panel-footer-stack">
+                <div>
+                  <div class="stage-stat-head">
+                    <span>MLLM Accuracy</span>
+                    <span class="model-bubbles">
+                      <span class="bubble-ok" id="showcaseOkCnt">✓ 11</span>
+                      <span class="bubble-fail" id="showcaseFailCnt">✗ 11 / 22 MLLMs</span>
+                    </span>
+                  </div>
+                  <div class="mini-track">
+                    <div class="mini-fill" id="showcaseModelBar" style="width: 50%"></div>
+                  </div>
+                </div>
+                <div class="panel-btn-row">
+                  <button type="button" class="reveal-ans-btn" id="resetAnswerBtn" style="display:none;">Reset</button>
+                  <button type="button" class="reveal-ans-btn" id="revealAnswerBtn">Reveal Answer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-ribbon reveal">
+          <div class="kpi-mini">
+            <div class="kpi-mini-num tabular" data-count="1365">1,365</div>
+            <div class="kpi-mini-meta">
+              <div class="kpi-mini-label">Curated Occlusion Images</div>
+              <div class="kpi-mini-sub">Retained from 40,000 layered drafts</div>
+            </div>
+          </div>
+          <div class="kpi-mini">
+            <div class="kpi-mini-num tabular" data-count="4588">4,588</div>
+            <div class="kpi-mini-meta">
+              <div class="kpi-mini-label">Human-Verified QA Pairs</div>
+              <div class="kpi-mini-sub">Spanning 5 progressive occlusion tasks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Slide 3: Overview & Frontier Evolution
+         ==================================================================== -->
+    <section class="snap-slide" id="overview">
+      <div class="slide-container">
+        <div class="section-header-compact reveal">
+          <div>
+            <h2 class="section-title">A dedicated benchmark for occlusion perception</h2>
+          </div>
+        </div>
+
+        <div class="overview-grid reveal">
+          <div class="warm-card">
+            <div class="prose">
+              <p>
+                <strong>O-Bench</strong> is the first VQA benchmark systematically engineered for occlusion perception. O-Bench spans five progressive occlusion perception tasks, including <strong>4,588 QA pairs</strong> in total.
+              </p>
+            </div>
+
+            <div class="task-suite" aria-label="Five O-Bench tasks">
+              <div class="task-tier">
+                <div class="tier-label tier-basic">
+                  <span class="tier-dot"></span>
+                  <span>Basic</span>
+                </div>
+                <div class="task-rows">
+                  <div class="task-row">
+                    <span class="task-code code-basic">BRI</span>
+                    <div class="task-body">
+                      <div class="task-title-line">
+                        <strong>Binary Relationship Identification</strong>
+                        <span class="task-count tabular">1,365</span>
+                      </div>
+                      <p>Judges whether one foreground object occludes another.</p>
+                    </div>
+                  </div>
+                  <div class="task-row">
+                    <span class="task-code code-basic">OI</span>
+                    <div class="task-body">
+                      <div class="task-title-line">
+                        <strong>Occlusion Identification</strong>
+                        <span class="task-count tabular">1,365</span>
+                      </div>
+                      <p>Determines whether a target object is partially occluded.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="task-tier">
+                <div class="tier-label tier-adv">
+                  <span class="tier-dot"></span>
+                  <span>Advanced</span>
+                </div>
+                <div class="task-rows">
+                  <div class="task-row">
+                    <span class="task-code code-adv">GD</span>
+                    <div class="task-body">
+                      <div class="task-title-line">
+                        <strong>Gestalt Description</strong>
+                        <span class="task-count tabular">932</span>
+                      </div>
+                      <p>Describes fine-grained attributes of the occluded target.</p>
+                    </div>
+                  </div>
+                  <div class="task-row">
+                    <span class="task-code code-adv">GR</span>
+                    <div class="task-body">
+                      <div class="task-title-line">
+                        <strong>Gestalt Reasoning</strong>
+                        <span class="task-count tabular">366</span>
+                      </div>
+                      <p>Performs multi-step reasoning grounded in hidden parts.</p>
+                    </div>
+                  </div>
+                  <div class="task-row">
+                    <span class="task-code code-adv">ORE</span>
+                    <div class="task-body">
+                      <div class="task-title-line">
+                        <strong>Occlusion Rate Estimation</strong>
+                        <span class="task-count tabular">560</span>
+                      </div>
+                      <p>Estimates the exact occluded area ratio of the target.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="frontier-panel">
+            <div class="diagram-head">
+              <div>
+                <div class="diagram-kicker">Progress Over Time</div>
+                <h3 class="diagram-title">Evolution of frontier MLLMs</h3>
+              </div>
+              <span class="tag terracotta">O-Score</span>
+            </div>
+
+            <div class="frontier-subbar">
+              <div class="frontier-mini-legend" id="frontierLegend" aria-label="Chart legend">
+                <span class="frontier-mini-item">
+                  <span class="frontier-swatch swatch-prop" aria-hidden="true"></span>
+                  <span>O-Bench Frontier</span>
+                </span>
+              </div>
+              <span class="frontier-range-tag tabular">2024 Q2 – 2026 Q4</span>
+            </div>
+
+            <div class="frontier-svg-wrap">
+              <svg id="frontierSvg" viewBox="0 0 560 356" role="img" aria-label="Quarterly frontier progression chart on O-Bench"></svg>
+            </div>
+
+            <div class="frontier-panel-foot">
+              <div class="frontier-kpis tabular" id="frontierKpis" aria-live="polite"></div>
+              <a href="#leaderboard" class="frontier-jump">Leaderboard ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Slide 4: Unified Benchmark Leaderboard
+         ==================================================================== -->
+    <section class="snap-slide" id="leaderboard">
+      <div class="slide-container">
+        <div class="section-header-compact reveal">
+          <div>
+            <h2 class="section-title">Model performance on O-Bench</h2>
+          </div>
+        </div>
+
+        <div class="lb-controls reveal">
+          <div class="filter-pills" role="group" aria-label="Filter models by open or proprietary">
+            <button type="button" class="filter-pill active" data-group="all">All (37)</button>
+            <button type="button" class="filter-pill" data-group="proprietary">Proprietary (20)</button>
+            <button type="button" class="filter-pill" data-group="open">Open-Source (17)</button>
+          </div>
+          <input type="search" id="lbSearch" class="lb-search" placeholder="Filter model name..." aria-label="Filter model name" />
+        </div>
+
+        <div class="table-card reveal">
+          <div class="table-scroll">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-sort="model">Model <span class="sort-ind">↕</span></th>
+                  <th data-sort="bri">BRI <span class="sort-ind">↕</span></th>
+                  <th data-sort="oi">OI <span class="sort-ind">↕</span></th>
+                  <th data-sort="gd">GD <span class="sort-ind">↕</span></th>
+                  <th data-sort="gr">GR <span class="sort-ind">↕</span></th>
+                  <th data-sort="ore">ORE <span class="sort-ind">↕</span></th>
+                  <th data-sort="basic">Basic <span class="sort-ind">↕</span></th>
+                  <th data-sort="adv">Adv. <span class="sort-ind">↕</span></th>
+                  <th data-sort="oscore" class="sorted">O-Score <span class="sort-ind">↓</span></th>
+                </tr>
+              </thead>
+              <tbody id="lbBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Slide 5: Open Release, Citation & Footer
+         ==================================================================== -->
+    <section class="snap-slide citation-slide" id="citation">
+      <div class="slide-container citation-main">
+        <div class="section-header-compact reveal">
+          <div>
+            <h2 class="section-title">Use O-Bench in your evaluation</h2>
+          </div>
+        </div>
+
+        <div class="bento-2 reveal">
+          <div class="warm-card prose">
+            <p>
+              <strong>Package Structure.</strong> O-Bench ships with clean relative image paths, structured fields (<code>question</code>, <code>options</code>, <code>answer</code>, <code>occlusion_rate</code>), and the official evaluation prompt template (<code>prompt_template.txt</code>) used in our experiments.
+            </p>
+            <p>
+              <strong>Evaluation.</strong> Run <code>python evaluate.py --annotations obench_all.jsonl --predictions preds.jsonl</code> to compute per-task accuracy, Basic / Advanced means, and O-Score.
+            </p>
+            <p>
+              <strong>License.</strong> Annotations and evaluation scripts are released under <strong>CC BY 4.0</strong>. The base imagery derives from SA-1B under the SA-1B Research License for academic research.
+            </p>
+          </div>
+
+          <div class="bibtex-card">
+            <div class="bibtex-head">
+              <span>BibTeX</span>
+              <button type="button" class="copy-btn" id="copyBibBtn">Copy BibTeX</button>
+            </div>
+            <pre class="bibtex-pre" id="bibtexText">@inproceedings{liu2027obench,
+  title     = {Beyond the Visible: Benchmarking and Improving Occlusion Perception in Multimodal Large Language Models},
+  author    = {Liu, Zhaochen and Gao, Kaiwen and Liang, Shuyi and Xiao, Bin and Qiao, Limeng and Ma, Lin and Jiang, Tingting},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</pre>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
