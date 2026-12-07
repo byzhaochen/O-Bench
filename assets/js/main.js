@@ -181,18 +181,24 @@
     let lensR = 80;
     let targetR = 80;
 
-    stage.addEventListener("pointerenter", () => {
-      hovering = true;
-      targetR = 96;
-    });
-    stage.addEventListener("pointermove", (e) => {
+    function updateLensFromEvent(e) {
       const rect = stage.getBoundingClientRect();
       targetX = Math.max(0.14, Math.min(0.86, (e.clientX - rect.left) / rect.width));
       targetY = Math.max(0.14, Math.min(0.86, (e.clientY - rect.top) / rect.height));
       hovering = true;
       targetR = 96;
+    }
+    stage.addEventListener("pointerenter", () => {
+      hovering = true;
+      targetR = 96;
     });
+    stage.addEventListener("pointerdown", updateLensFromEvent);
+    stage.addEventListener("pointermove", updateLensFromEvent);
     stage.addEventListener("pointerleave", () => {
+      hovering = false;
+      targetR = 80;
+    });
+    stage.addEventListener("pointercancel", () => {
       hovering = false;
       targetR = 80;
     });
@@ -448,7 +454,6 @@
     const optsEl = $("#showcaseOptions");
     const fbEl = $("#answerFeedback");
     const revealBtn = $("#revealAnswerBtn");
-    const resetBtn = $("#resetAnswerBtn");
     const okEl = $("#showcaseOkCnt");
     const failEl = $("#showcaseFailCnt");
     const barEl = $("#showcaseModelBar");
@@ -551,7 +556,6 @@
           pickedKey = opt.key;
           revealed = true;
           revealBtn.textContent = "Hide Answer";
-          resetBtn.style.display = "inline-flex";
           renderOptions(item);
           renderFeedback(item);
         });
@@ -577,7 +581,6 @@
 
       qEl.textContent = item.question;
       revealBtn.textContent = "Reveal Answer";
-      resetBtn.style.display = "none";
       renderOptions(item);
       renderFeedback(item);
 
@@ -610,18 +613,8 @@
       revealed = !revealed;
       if (!revealed) {
         pickedKey = null;
-        resetBtn.style.display = "none";
       }
       revealBtn.textContent = revealed ? "Hide Answer" : "Reveal Answer";
-      renderOptions(examples[activeIdx]);
-      renderFeedback(examples[activeIdx]);
-    });
-
-    resetBtn.addEventListener("click", () => {
-      revealed = false;
-      pickedKey = null;
-      revealBtn.textContent = "Reveal Answer";
-      resetBtn.style.display = "none";
       renderOptions(examples[activeIdx]);
       renderFeedback(examples[activeIdx]);
     });
