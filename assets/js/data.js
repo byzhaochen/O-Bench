@@ -361,7 +361,20 @@ window.OBENCH_DATA = {
       "basic": 95.3,
       "adv": 54.1,
       "oscore": 70.5,
-      "releaseQuarter": "2026 Q4"
+      "releaseQuarter": "2026 Q4",
+      "altEval": {
+        "pillLabel": "w/o \"N\"",
+        "rowLabel": "w/o \"N\" refusal clause",
+        "bri": 96.5,
+        "oi": 94.3,
+        "gd": 81.4,
+        "gr": 65.6,
+        "ore": 47.5,
+        "basic": 95.4,
+        "adv": 64.8,
+        "oscore": 77.1,
+        "note": "Under the unified official prompt, Gemini-4-Argon is notably conservative and abstains with \"N\" on 7.9% of all questions (26.1% of GD and 20.5% of GR), compared with <1% for most evaluated models. Removing the \"If the correct option cannot be selected, ANSWER should be N.\" clause eliminates abstentions and raises GD (+19.2), GR (+11.5), ORE (+1.6), and O-Score (+6.5, to 77.1)."
+      }
     },
     {
       "idx": null,
@@ -752,6 +765,21 @@ window.OBENCH_DATA = {
       "adv": 37.0,
       "oscore": 44.7,
       "releaseQuarter": "2025 Q2"
+    },
+    {
+      "idx": null,
+      "model": "Qwen2.5-VL-3B",
+      "group": "open",
+      "groupLabel": "Open-Source",
+      "bri": 56.6,
+      "oi": 56.8,
+      "gd": 50.1,
+      "gr": 30.1,
+      "ore": 28.4,
+      "basic": 56.7,
+      "adv": 36.2,
+      "oscore": 44.4,
+      "releaseQuarter": "2025 Q1"
     },
     {
       "idx": 1,

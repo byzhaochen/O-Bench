@@ -1509,6 +1509,7 @@
     let searchTerm = "";
     let sortKey = "oscore";
     let sortDir = "desc";
+    const expandedModels = new Set();
 
 
     function chipClass(row) {
@@ -1541,8 +1542,17 @@
       let rank = 0;
 
       rowsToRender.forEach((r) => {
+        const hasAlt = Boolean(r.altEval);
+        const isOpen = hasAlt && expandedModels.has(r.model);
         const tr = document.createElement("tr");
-        if (r.isHuman) tr.className = "row-human";
+        if (r.isHuman) tr.classList.add("row-human");
+        if (hasAlt) {
+          tr.classList.add("row-expandable");
+          if (isOpen) tr.classList.add("is-expanded");
+          tr.setAttribute("tabindex", "0");
+          tr.setAttribute("aria-expanded", String(isOpen));
+          tr.title = "Click to compare score without the \"N\" refusal clause";
+        }
 
         const rankStr = r.isBaseline ? "—" : String(++rank);
         const fmt = (col) => r[col].toFixed(1);
@@ -1552,6 +1562,10 @@
           ? `<span class="brand-badge brand-${brand.key}" title="${brand.label}" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#brand-icon-${brand.key}"></use></svg></span>`
           : "";
 
+        const altToggleHtml = hasAlt
+          ? `<button type="button" class="alt-eval-toggle" aria-expanded="${isOpen}"><span>${r.altEval.pillLabel || 'w/o "N"'}</span><svg class="alt-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+          : "";
+
         tr.innerHTML = `
           <td class="rank-cell">${rankStr}</td>
           <td>
@@ -1559,6 +1573,7 @@
               ${logoHtml}
               <span>${r.model}</span>
               <span class="group-chip ${chipClass(r)}">${r.groupLabel}</span>
+              ${altToggleHtml}
             </div>
           </td>
           <td>${fmt("bri")}</td>
@@ -1577,7 +1592,71 @@
             </div>
           </td>
         `;
+
+        if (hasAlt) {
+          const toggle = () => {
+            if (expandedModels.has(r.model)) {
+              expandedModels.delete(r.model);
+            } else {
+              expandedModels.add(r.model);
+            }
+            render();
+          };
+          tr.addEventListener("click", toggle);
+          tr.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggle();
+            }
+          });
+        }
+
         tbody.appendChild(tr);
+
+        if (isOpen) {
+          const alt = r.altEval;
+          const deltaCls = (col) => (alt[col] - r[col] >= 1.0 ? ' class="alt-up"' : "");
+          const trAlt = document.createElement("tr");
+          trAlt.className = "row-alt-scores";
+          trAlt.innerHTML = `
+            <td class="rank-cell alt-branch" aria-hidden="true">↳</td>
+            <td>
+              <div class="alt-model-cell">
+                <span class="alt-tag">${alt.rowLabel || 'w/o "N" refusal clause'}</span>
+              </div>
+            </td>
+            <td${deltaCls("bri")}>${alt.bri.toFixed(1)}</td>
+            <td${deltaCls("oi")}>${alt.oi.toFixed(1)}</td>
+            <td${deltaCls("gd")}>${alt.gd.toFixed(1)}</td>
+            <td${deltaCls("gr")}>${alt.gr.toFixed(1)}</td>
+            <td${deltaCls("ore")}>${alt.ore.toFixed(1)}</td>
+            <td${deltaCls("basic")}>${alt.basic.toFixed(1)}</td>
+            <td${deltaCls("adv")}>${alt.adv.toFixed(1)}</td>
+            <td>
+              <div class="oscore-cell">
+                <div class="oscore-bar-bg">
+                  <div class="oscore-bar-fill alt-bar-fill" style="width:${Math.min(100, alt.oscore).toFixed(1)}%"></div>
+                </div>
+                <span class="oscore-val alt-up">${alt.oscore.toFixed(1)}</span>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(trAlt);
+
+          if (alt.note) {
+            const trNote = document.createElement("tr");
+            trNote.className = "row-alt-note";
+            trNote.innerHTML = `
+              <td colspan="10">
+                <div class="alt-note-box">
+                  <span class="alt-note-label">Prompt sensitivity note</span>
+                  <span class="alt-note-text">${alt.note}</span>
+                </div>
+              </td>
+            `;
+            tbody.appendChild(trNote);
+          }
+        }
       });
 
       sortHeaders.forEach((th) => {

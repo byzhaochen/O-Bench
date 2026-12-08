@@ -501,7 +501,7 @@ button {
   font-size: clamp(1.08rem, 1.48vw, 1.26rem);
   line-height: 1.52;
   color: var(--ink-secondary);
-  margin: 0 0 18px;
+  margin: 0 0 30px;
   max-width: 540px;
 }
 
@@ -562,11 +562,12 @@ button {
 .authors-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 16px;
+  gap: 3px 16px;
   font-size: 15.5px;
+  line-height: 1.32;
   font-weight: 500;
   color: var(--ink-primary);
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 }
 
 .authors-list sup {
@@ -576,17 +577,17 @@ button {
 }
 
 .affiliations {
-  font-size: 12.8px;
-  line-height: 1.44;
+  font-size: 12.6px;
+  line-height: 1.32;
   color: var(--ink-muted);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .affil-notes {
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .affiliations sup {
@@ -2193,6 +2194,132 @@ table.lb-table {
 /* ==========================================================================
    Responsive Fallbacks (Tablet & Mobile — Desktop >1024px untouched)
    ========================================================================== */
+/* Expandable alternative-prompt evaluation sub-row */
+.lb-table tbody tr.row-expandable {
+  cursor: pointer;
+}
+
+.lb-table tbody tr.row-expandable.is-expanded {
+  border-bottom-color: rgba(201, 85, 61, 0.16);
+  background: rgba(243, 239, 230, 0.55);
+}
+
+.alt-eval-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(201, 85, 61, 0.26);
+  background: rgba(201, 85, 61, 0.08);
+  color: var(--terracotta);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.lb-table tbody tr.row-expandable:hover .alt-eval-toggle,
+.lb-table tbody tr.row-expandable.is-expanded .alt-eval-toggle {
+  background: rgba(201, 85, 61, 0.14);
+  border-color: rgba(201, 85, 61, 0.42);
+}
+
+.alt-chevron {
+  width: 11px;
+  height: 11px;
+  transition: transform 180ms ease;
+}
+
+.lb-table tbody tr.is-expanded .alt-chevron {
+  transform: rotate(180deg);
+}
+
+.lb-table tbody tr.row-alt-scores {
+  background: #faf6ef;
+  border-bottom: 1px dashed rgba(201, 85, 61, 0.2);
+}
+
+.lb-table tbody tr.row-alt-scores:hover {
+  background: #f8f2e8;
+}
+
+.lb-table tbody tr.row-alt-scores td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.lb-table tbody tr.row-alt-scores td.alt-branch {
+  color: var(--terracotta);
+  font-size: 13px;
+  text-align: center;
+}
+
+.alt-model-cell {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  border-left: 2px solid rgba(201, 85, 61, 0.55);
+  white-space: nowrap;
+}
+
+.alt-tag {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.lb-table tbody tr.row-alt-scores td.alt-up,
+.lb-table tbody tr.row-alt-scores .oscore-val.alt-up {
+  color: var(--terracotta);
+  font-weight: 600;
+}
+
+.lb-table tbody tr.row-alt-scores .oscore-bar-fill.alt-bar-fill {
+  background: var(--terracotta);
+}
+
+.lb-table tbody tr.row-alt-note {
+  background: #faf6ef;
+  border-bottom: 1px solid var(--border);
+}
+
+.lb-table tbody tr.row-alt-note:hover {
+  background: #faf6ef;
+}
+
+.lb-table tbody tr.row-alt-note td {
+  padding: 6px 16px 12px 52px;
+  text-align: left;
+  white-space: normal;
+}
+
+.alt-note-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(201, 85, 61, 0.35);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.alt-note-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  flex-shrink: 0;
+}
+
 @media (max-width: 1024px) {
   main { overflow-x: clip; }
   .slide-rail { display: none; }
@@ -2246,9 +2373,9 @@ table.lb-table {
   .hero-inner { gap: 24px; }
   .hero-badge { margin-bottom: 12px; font-size: 12px; padding: 4px 11px 4px 8px; }
   .display-title { font-size: clamp(2.65rem, 11.5vw, 3.5rem); margin-bottom: 12px; }
-  .hero-subtitle { font-size: 1rem; line-height: 1.48; margin-bottom: 16px; }
-  .authors-list { gap: 4px 12px; font-size: 14.2px; margin-bottom: 10px; }
-  .affiliations { font-size: 12px; line-height: 1.46; margin-bottom: 18px; gap: 3px; }
+  .hero-subtitle { font-size: 1rem; line-height: 1.48; margin-bottom: 24px; }
+  .authors-list { gap: 2px 12px; font-size: 14.2px; line-height: 1.32; margin-bottom: 7px; }
+  .affiliations { font-size: 12px; line-height: 1.34; margin-bottom: 18px; gap: 1px; }
   .hero-actions { gap: 8px; }
   .btn { height: 38px; padding: 0 14px; font-size: 13.8px; gap: 6px; }
   .hero-canvas-stage { max-width: min(296px, 80vw); }
@@ -2331,6 +2458,22 @@ table.lb-table {
   .lb-table tbody tr:hover td:nth-child(2) {
     background: #f5f2ea;
   }
+  .lb-table tbody tr.row-alt-scores td:nth-child(2) {
+    background: #faf6ef;
+  }
+  .lb-table tbody tr.row-alt-note td {
+    padding: 8px 12px 12px 12px;
+  }
+  .alt-note-box {
+    position: sticky;
+    left: 12px;
+    max-width: calc(100vw - 56px);
+    font-size: 12px;
+  }
+  .alt-eval-toggle {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
   .model-cell { gap: 7px; }
   .brand-badge { width: 20px; height: 20px; }
   .group-chip { font-size: 10.5px; padding: 1px 6px; }
@@ -2341,6 +2484,7 @@ table.lb-table {
   .bibtex-card { padding: 18px 16px; border-radius: var(--radius-md); }
   .bibtex-pre { font-size: 11.5px; line-height: 1.58; -webkit-overflow-scrolling: touch; }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
